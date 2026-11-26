@@ -18,9 +18,21 @@ export function createApp() {
     })
   );
 
+  const allowedOrigins = Array.from(
+    new Set([
+      ...env.frontendUrl
+        .split(',')
+        .map((origin) => origin.trim().replace(/\/+$/, ''))
+        .filter(Boolean),
+      'https://shcementworks.vercel.app',
+      'http://localhost:5173',
+      'http://localhost:4173',
+    ])
+  );
+
   app.use(
     cors({
-      origin: [env.frontendUrl, 'http://localhost:5173', 'http://localhost:4173'],
+      origin: allowedOrigins,
       credentials: true,
     })
   );
